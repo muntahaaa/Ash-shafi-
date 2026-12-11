@@ -18,7 +18,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLZQDT3X" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BHSTP2N" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
