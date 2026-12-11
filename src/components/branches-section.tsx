@@ -1,120 +1,94 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { MapPin, Phone } from 'lucide-react';
-import Image from 'next/image';
 import React from 'react';
-
-const branches = [
-  {
-    name: 'Ash-Shafi Medical Center',
-    label: 'Main Branch',
-    address: '2/5, 11.5 Pallabi, Mirpur, Dhaka-1216',
-    phone: '+8801346694684',
-    altPhone: '+8801992568186',
-    mapUrl: 'https://maps.app.goo.gl/HDDKx5RYQjp3m3Xx7',
-    image: '/entrance.png',
-  },
-  {
-    name: 'Ash-Shafi Medical Center',
-    label: 'Second Branch',
-    address: 'House-56, Road-10, Block-D, Section-12, Pallabi, Dhaka, Bangladesh',
-    phone: '+8801302718107',
-    mapUrl: 'https://maps.app.goo.gl/wb19VtFE74UzaWSp8',
-    image: '/entrance-2.jpg',
-  },
-];
+import Image from 'next/image';
+import { MapPin, Phone, Clock, Navigation } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { BRANCHES, formatPhoneDisplay } from '@/data/clinic';
 
 export function BranchesSection() {
   return (
-    <section id="branches" className="py-24 bg-gradient-to-b from-primary/[0.03] via-background to-primary/[0.03]">
-      <div className="container mx-auto px-4 max-w-6xl">
-        {/* Section Header */}
-        <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          <span className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase inline-block mb-3">
-            Locations
+    <section
+      id="branches"
+      className="scroll-mt-24 bg-gradient-to-b from-primary/[0.04] via-background to-primary/[0.04] py-16 md:py-24"
+      aria-labelledby="branches-heading"
+    >
+      <div className="container mx-auto max-w-6xl px-4">
+        <div className="mb-12 text-center">
+          <span className="mb-3 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+            Locations &amp; Opening Hours
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold font-headline text-primary mb-4 tracking-tight">
-            Our Branches
+          <h2 id="branches-heading" className="font-headline text-3xl font-extrabold tracking-tight text-green-950 sm:text-4xl md:text-5xl">
+            Choose Your Branch
           </h2>
-          <p className="text-lg text-foreground/80 mt-4 max-w-2xl mx-auto">
-            Find an Ash Shafi Medical Center near you. We are conveniently located to serve you better.
+          <p className="mx-auto mt-3 max-w-2xl text-base text-slate-700 sm:text-lg">
+            Select either Pallabi / Mirpur branch below to call directly or open Google Maps directions.
           </p>
         </div>
 
-        {/* Branches Grid */}
-        <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-          {branches.map((branch, index) => (
-            <Card 
-              key={index} 
-              className="overflow-hidden border border-primary/10 bg-card hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2 transition-all duration-500 rounded-3xl group animate-in fade-in zoom-in-95" 
-              style={{ animationDelay: `${index * 150}ms` }}
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+          {BRANCHES.map((branch) => (
+            <Card
+              key={branch.key}
+              className="flex flex-col overflow-hidden rounded-3xl border border-green-200 bg-white shadow-lg shadow-green-950/5 transition-shadow hover:shadow-xl"
             >
-              {/* Branch Image with Overlay Label */}
-              <div className="relative h-56 w-full overflow-hidden">
+              <div className="relative h-56 w-full overflow-hidden bg-slate-100">
                 <Image
                   src={branch.image}
-                  alt={`${branch.name} ${branch.label}`}
+                  alt={branch.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  style={{ objectFit: 'cover' }}
-                  className="group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
-                <span className="absolute top-4 left-4 bg-primary text-primary-foreground font-bold text-[10px] tracking-widest uppercase px-3.5 py-1.5 rounded-full shadow-md">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full bg-primary px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow">
                   {branch.label}
                 </span>
               </div>
 
-              {/* Card Header */}
               <CardHeader className="pb-2 pt-6">
-                <CardTitle className="font-headline text-2xl font-bold text-foreground">
-                  {branch.name}
+                <CardTitle className="font-headline text-2xl font-extrabold text-slate-900">
+                  {branch.shortTitle}
                 </CardTitle>
               </CardHeader>
-              
-              {/* Card Body */}
-              <CardContent className="space-y-6">
-                {/* Address */}
-                <div className="flex items-start gap-3 text-sm text-foreground/85 leading-relaxed min-h-[48px]">
-                  <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span>{branch.address}</span>
-                </div>
 
-                {/* Dialer buttons */}
-                <div className="space-y-3">
-                  <span className="font-bold text-[10px] text-primary/60 tracking-wider uppercase block">Contact Booking Serial</span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <a 
-                      href={`tel:${branch.phone}`}
-                      className="inline-flex items-center justify-center gap-2 bg-primary/5 hover:bg-primary text-primary hover:text-white border border-primary/10 px-3 py-2.5 rounded-xl font-mono font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
-                    >
-                      <Phone className="h-3.5 w-3.5 shrink-0" />
-                      <span>{branch.phone}</span>
-                    </a>
-                    {branch.altPhone ? (
-                      <a 
-                        href={`tel:${branch.altPhone}`}
-                        className="inline-flex items-center justify-center gap-2 bg-primary/5 hover:bg-primary text-primary hover:text-white border border-primary/10 px-3 py-2.5 rounded-xl font-mono font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
-                      >
-                        <Phone className="h-3.5 w-3.5 shrink-0" />
-                        <span>{branch.altPhone}</span>
-                      </a>
-                    ) : (
-                      <div className="hidden sm:block"></div>
-                    )}
+              <CardContent className="flex flex-1 flex-col justify-between space-y-5">
+                <div className="space-y-3 text-sm text-slate-700">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="font-medium leading-relaxed">{branch.fullAddress}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="font-semibold text-slate-800">{branch.hoursEn}</span>
                   </div>
                 </div>
 
-                {/* Google Maps Actions */}
-                <div className="pt-2 border-t border-primary/5">
+                {/* Call & Directions Actions */}
+                <div className="space-y-3 border-t border-slate-100 pt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Call {branch.label}
+                  </p>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {branch.phones.map((phone) => (
+                      <a
+                        key={phone}
+                        href={`tel:${phone}`}
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-mono text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        aria-label={`Call ${branch.label} at ${formatPhoneDisplay(phone)}`}
+                      >
+                        <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{formatPhoneDisplay(phone)}</span>
+                      </a>
+                    ))}
+                  </div>
+
                   <a
-                    href={branch.mapUrl}
+                    href={branch.map}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/95 px-4 py-3 rounded-xl text-sm font-bold shadow-md hover:shadow-lg hover:shadow-primary/15 transition-all duration-300 inline-flex items-center justify-center gap-2 group/btn"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-2 border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
-                    <MapPin className="h-4 w-4 text-primary-foreground group-hover/btn:animate-bounce" />
-                    <span>View Directions on Google Maps</span>
-                    <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
+                    <Navigation className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span>Directions (Google Maps)</span>
                   </a>
                 </div>
               </CardContent>

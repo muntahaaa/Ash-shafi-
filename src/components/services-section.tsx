@@ -3,33 +3,32 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, FlaskConical } from 'lucide-react';
 import { DoctorListPanel } from '@/components/doctor-list-panel';
 import { DiagnosticPackagesSection } from '@/components/diagnostic-packages-section';
+import { CLINIC_SERVICES } from '@/data/services';
 
-// ===== Doctor Images Data =====
 const doctorImages = [
-  '/doctors/d1.jpeg',
-  '/doctors/d2.jpeg',
-  '/doctors/d3.jpeg',
-  '/doctors/d4.jpeg',
-  '/doctors/d5.jpeg',
-  '/doctors/d6.jpeg',
-  '/doctors/d7.jpeg',
-  '/doctors/d8.jpeg',
-  '/doctors/d9.jpeg',
-  '/doctors/d10.jpeg',
-  '/doctors/d11.jpeg',
-  '/doctors/d12.jpeg',
-  '/doctors/d13.png',
-  '/doctors/d14.jpeg',
-  '/doctors/d15.jpeg',
-  '/doctors/d16.jpeg',
-  '/doctors/d18.jpeg',
-  '/doctors/d19.jpeg',
+  '/doctors/d1.webp',
+  '/doctors/d2.webp',
+  '/doctors/d3.webp',
+  '/doctors/d4.webp',
+  '/doctors/d5.webp',
+  '/doctors/d6.webp',
+  '/doctors/d7.webp',
+  '/doctors/d8.webp',
+  '/doctors/d9.webp',
+  '/doctors/d10.webp',
+  '/doctors/d11.webp',
+  '/doctors/d12.webp',
+  '/doctors/d13.webp',
+  '/doctors/d14.webp',
+  '/doctors/d15.webp',
+  '/doctors/d16.webp',
+  '/doctors/d18.webp',
+  '/doctors/d19.webp',
 ];
 
-// ===== Doctor Slideshow Component =====
 function DoctorSlideshow() {
   const [index, setIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -39,7 +38,7 @@ function DoctorSlideshow() {
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
       handleNext();
-    }, 4000);
+    }, 4500);
   };
 
   useEffect(() => {
@@ -54,7 +53,7 @@ function DoctorSlideshow() {
     setTimeout(() => {
       setIndex((prev) => (prev + 1) % doctorImages.length);
       setIsTransitioning(false);
-    }, 300);
+    }, 250);
   };
 
   const handlePrev = () => {
@@ -62,111 +61,143 @@ function DoctorSlideshow() {
     setTimeout(() => {
       setIndex((prev) => (prev - 1 + doctorImages.length) % doctorImages.length);
       setIsTransitioning(false);
-    }, 300);
+    }, 250);
   };
 
   return (
-    <div 
-      className="relative w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[600px] xl:h-[650px] overflow-hidden rounded-3xl shadow-2xl border border-primary/10 bg-slate-950 group"
-      onMouseEnter={() => { if (timerRef.current) clearInterval(timerRef.current); }}
+    <div
+      className="group relative h-[380px] w-full overflow-hidden rounded-3xl border border-primary/15 bg-slate-950 shadow-2xl sm:h-[460px] md:h-[520px] lg:h-[580px]"
+      onMouseEnter={() => {
+        if (timerRef.current) clearInterval(timerRef.current);
+      }}
       onMouseLeave={resetTimer}
     >
-      {/* Background Ambient Glow */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10 pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
-      {/* Slide Image Rendering */}
-      <div className={`relative w-full h-full transition-opacity duration-300 ${isTransitioning ? 'opacity-30' : 'opacity-100'}`}>
-        {/* Ambient blurred version in the background */}
-        <div className="absolute inset-0 overflow-hidden">
+      <div className={`relative h-full w-full transition-opacity duration-300 ${isTransitioning ? 'opacity-30' : 'opacity-100'}`}>
+        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <Image
             src={doctorImages[index]}
             alt=""
             fill
             style={{ objectFit: 'cover' }}
-            className="blur-2xl opacity-40 scale-105"
-            priority
+            className="scale-105 opacity-40 blur-2xl"
           />
         </div>
-        
-        {/* sharp contained image in foreground */}
-        <div className="relative w-full h-full z-10">
+
+        <div className="relative z-10 h-full w-full">
           <Image
             src={doctorImages[index]}
-            alt={`ডাক্তার প্রোফাইল ${index + 1}`}
+            alt={`Ash-Shafi Medical Center specialist doctor profile card ${index + 1}`}
             fill
             style={{ objectFit: 'contain' }}
-            sizes="(max-width: 768px) 100vw, 45vw"
-            priority
+            sizes="(max-width: 768px) 100vw, 42vw"
           />
         </div>
       </div>
 
-      
-
-      {/* Navigation Arrows */}
       <button
+        type="button"
         onClick={handlePrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-primary hover:text-primary-foreground text-foreground rounded-full p-2.5 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 z-20 border border-primary/10"
-        aria-label="Previous Doctor"
+        className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/20 bg-white/90 text-slate-900 shadow-lg transition-all hover:bg-primary hover:text-white"
+        aria-label="Previous doctor card"
       >
-        <ChevronLeft className="h-5 w-5" />
+        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
       </button>
 
       <button
+        type="button"
         onClick={handleNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-primary hover:text-primary-foreground text-foreground rounded-full p-2.5 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 z-20 border border-primary/10"
-        aria-label="Next Doctor"
+        className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/20 bg-white/90 text-slate-900 shadow-lg transition-all hover:bg-primary hover:text-white"
+        aria-label="Next doctor card"
       >
-        <ChevronRight className="h-5 w-5" />
+        <ChevronRight className="h-5 w-5" aria-hidden="true" />
       </button>
     </div>
   );
 }
 
-// ===== Main ServicesSection Component =====
 const ServicesSection = () => {
   return (
-    <section id="services" className="py-20 md:py-28 bg-gradient-to-b from-background via-muted/20 to-background">
+    <section id="services" className="scroll-mt-24 bg-gradient-to-b from-background via-muted/20 to-background py-16 md:py-24">
       <div className="container mx-auto px-4">
-        {/* Section Title */}
-        <div className="text-center mb-16 max-w-3xl mx-auto animate-in fade-in duration-1000">
-          <span className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide uppercase inline-block mb-3 border border-primary/20">
-            আমাদের সেবা | Specialist Panel
+        {/* Doctor Directory Section */}
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <span className="mb-3 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-primary sm:text-sm">
+            Specialist Doctor Directory
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-foreground">
+          <h2 className="font-headline text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl">
             আমাদের বিশেষজ্ঞ ডাক্তারগণ
           </h2>
-          <div className="h-1.5 w-20 bg-primary rounded-full mx-auto mt-4" />
+          <p className="mt-3 text-sm text-slate-700 sm:text-base">
+            Review doctor qualifications, visiting days, chamber hours, and tap to call for an appointment serial.
+          </p>
+          <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-primary" />
         </div>
 
-        {/* Responsive Side-by-Side Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-7xl mx-auto mb-16">
-          {/* Left Column: Specialty Accordions (7 Columns on Large Screens) */}
-          <div className="w-full lg:col-span-7 space-y-4 order-2 lg:order-1 animate-in fade-in slide-in-from-left-8 duration-1000">
+        <div className="mx-auto mb-16 grid max-w-7xl grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="order-2 w-full space-y-4 lg:order-1 lg:col-span-7">
             <DoctorListPanel />
           </div>
 
-          {/* Right Column: Doctor Profiles Slideshow (5 Columns on Large Screens) */}
-          <div className="w-full lg:col-span-5 order-1 lg:order-2 animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
-            <div className="relative p-1 bg-gradient-to-tr from-primary/20 via-transparent to-primary/5 rounded-[32px]">
+          <div className="order-1 w-full lg:sticky lg:top-24 lg:order-2 lg:col-span-5">
+            <div className="relative rounded-[32px] bg-gradient-to-tr from-primary/20 via-transparent to-primary/5 p-1">
               <DoctorSlideshow />
             </div>
+            <div className="mt-4 text-center">
+              <Link
+                href="/doctors"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-primary/30 bg-white px-5 py-2.5 text-sm font-bold text-primary shadow-sm transition-colors hover:bg-primary/5"
+              >
+                <span>Open Full Doctors &amp; Schedule Page</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Dedicated Major Service Pages Grid */}
+        <div className="mx-auto my-14 max-w-6xl">
+          <div className="mb-8 text-center">
+            <span className="mb-2 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+              Diagnostic &amp; Clinical Services
+            </span>
+            <h2 className="font-headline text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              Explore Our Major Medical Services
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CLINIC_SERVICES.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-primary/15 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <div>
+                  <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-primary">{service.title}</h3>
+                  <p className="mt-1 text-sm font-semibold text-green-800">{service.bnTitle}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-700">{service.shortDesc}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                  <span>View service details</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
 
         <DiagnosticPackagesSection />
 
-        {/* CTA Link to Test Packages */}
-        <div className="flex justify-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
-          <div className="relative">
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-primary/30 via-primary/50 to-primary/30 opacity-60 blur-xl animate-pulse" />
-            <Link
-              href="/tests"
-              className="relative z-10 inline-block px-8 py-4 bg-primary text-white font-bold rounded-full shadow-lg hover:shadow-primary/20 transform transition duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/30"
-            >
-              ল্যাব টেস্ট এবং ফি সম্পর্কে বিস্তারিত জানতে এখানে ক্লিক করুন
-            </Link>
-          </div>
+        {/* CTA Link to Lab Test Rate Chart */}
+        <div className="flex justify-center pt-4">
+          <Link
+            href="/tests"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-3.5 text-center text-sm font-bold text-white shadow-lg transition-all hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 sm:text-base"
+          >
+            <FlaskConical className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>ল্যাব টেস্ট এবং ফি সম্পর্কে বিস্তারিত জানতে এখানে ক্লিক করুন</span>
+          </Link>
         </div>
       </div>
     </section>

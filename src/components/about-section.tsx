@@ -17,21 +17,21 @@ import {
 
 // ===== Slideshow Images Data =====
 const slideshowImages = [
-  { src: '/leaflet.jpg', label: 'আশ-শাফি লিফলেট', desc: 'আমাদের স্বাস্থ্য সেবা ও বিশেষ ছাড়সমূহ' },
-  { src: '/header/location.jpg', label: 'আমাদের ভবন ও কমপ্লেক্স', desc: 'মিরপুর সাড়ে এগারো, ঢাকা' },
-  { src: '/slideshow/front.jpg', label: 'মেডিকেল সেন্টার সম্মুখভাগ', desc: 'আশ-শাফি মেডিকেল সেন্টার ও ডায়াগনস্টিক' },
-  { src: '/slideshow/reception-desk.jpg', label: 'অভ্যর্থনা ও হেল্প ডেস্ক', desc: 'আন্তরিক অভ্যর্থনা ও রোগীদের সার্বক্ষণিক গাইডেন্স' },
-  { src: '/slideshow/patient.jpeg', label: 'বিশেষজ্ঞ পরামর্শ ও কেয়ার', desc: 'সুদক্ষ চিকিৎসকদের মাধ্যমে বিশ্বস্ত ও আন্তরিক চিকিৎসা সেবা' },
-  { src: '/slideshow/lab1.jpeg', label: 'প্যাথলজি ল্যাবরেটরি', desc: 'অত্যাধুনিক ডায়াগনস্টিক ও ল্যাবরেটরি সরঞ্জাম' },
-  { src: '/slideshow/lab2.jpeg', label: 'অটোমেটেড অ্যানালাইজার', desc: 'আন্তর্জাতিক মানের নির্ভুল টেস্টের নিশ্চয়তা' },
-  { src: '/slideshow/lab3.jpeg', label: 'রিসার্চ ও কোয়ালিটি ল্যাব', desc: 'ডাবল-চেকিং সিস্টেমের মাধ্যমে শতভাগ নিখুঁত রিপোর্ট' },
-  { src: '/slideshow/xray.jpg', label: 'ডিজিটাল এক্স-রে ইউনিট', desc: 'উচ্চ প্রযুক্তিসম্পন্ন ও দ্রুত এক্স-রে ডায়াগনস্টিকস' },
-  { src: '/slideshow/lab11.jpeg', label: 'হেমাটোলজি অ্যানালাইজার', desc: 'সুইজারল্যান্ড ও জার্মান প্রযুক্তির উন্নত ল্যাব টেস্ট' },
-  { src: '/slideshow/lab12.jpeg', label: 'বায়োকেমিস্ট্রি ইউনিট', desc: 'US-FDA সার্টিফাইড বায়ো-মেডিকেল টেস্ট' },
-  { src: '/slideshow/opening.jpeg', label: 'আমাদের গ্র্যান্ড ওপেনিং', desc: 'উদ্বোধনী মুহূর্ত এবং আশ-শাফির পদযাত্রা' },
-  { src: '/slideshow/meeting1.jpeg', label: 'চিকিৎসক ও স্টাফ মিটিং', desc: 'সেবার মান উন্নতকরণের লক্ষ্যে আলোচনা ও পরিকল্পনা' },
-  { src: '/slideshow/meeting2.jpeg', label: 'টিম কো-অর্ডিনেশন', desc: 'রোগীদের সেবায় আমাদের টিমের যৌথ সমন্বয়' },
-  { src: '/slideshow/meeting3.jpeg', label: 'স্টাফ ও ডিরেক্টর প্যানেল', desc: 'সবার জন্য উন্নত স্বাস্থ্য সেবা নিশ্চিতকরণে বদ্ধপরিকর' },
+  { src: '/leaflet.webp', label: 'আশ-শাফি লিফলেট', desc: 'আমাদের স্বাস্থ্য সেবা ও বিশেষ ছাড়সমূহ' },
+  { src: '/header/location.webp', label: 'আমাদের ভবন ও কমপ্লেক্স', desc: 'মিরপুর সাড়ে এগারো, ঢাকা' },
+  { src: '/slideshow/front.webp', label: 'মেডিকেল সেন্টার সম্মুখভাগ', desc: 'আশ-শাফি মেডিকেল সেন্টার ও ডায়াগনস্টিক' },
+  { src: '/slideshow/reception-desk.webp', label: 'অভ্যর্থনা ও হেল্প ডেস্ক', desc: 'আন্তরিক অভ্যর্থনা ও রোগীদের সার্বক্ষণিক গাইডেন্স' },
+  { src: '/slideshow/patient.webp', label: 'বিশেষজ্ঞ পরামর্শ ও কেয়ার', desc: 'সুদক্ষ চিকিৎসকদের মাধ্যমে বিশ্বস্ত ও আন্তরিক চিকিৎসা সেবা' },
+  { src: '/slideshow/lab1.webp', label: 'প্যাথলজি ল্যাবরেটরি', desc: 'অত্যাধুনিক ডায়াগনস্টিক ও ল্যাবরেটরি সরঞ্জাম' },
+  { src: '/slideshow/lab2.webp', label: 'অটোমেটেড অ্যানালাইজার', desc: 'আন্তর্জাতিক মানের নির্ভুল টেস্টের নিশ্চয়তা' },
+  { src: '/slideshow/lab3.webp', label: 'রিসার্চ ও কোয়ালিটি ল্যাব', desc: 'ডাবল-চেকিং সিস্টেমের মাধ্যমে মাননিয়ন্ত্রিত রিপোর্ট' },
+  { src: '/slideshow/xray.webp', label: 'ডিজিটাল এক্স-রে ইউনিট', desc: 'উচ্চ প্রযুক্তিসম্পন্ন ও দ্রুত এক্স-রে ডায়াগনস্টিকস' },
+  { src: '/slideshow/lab11.webp', label: 'হেমাটোলজি অ্যানালাইজার', desc: 'সুইজারল্যান্ড ও জার্মান প্রযুক্তির উন্নত ল্যাব টেস্ট' },
+  { src: '/slideshow/lab12.webp', label: 'বায়োকেমিস্ট্রি ইউনিট', desc: 'US-FDA সার্টিফাইড বায়ো-মেডিকেল টেস্ট' },
+  { src: '/slideshow/opening.webp', label: 'আমাদের গ্র্যান্ড ওপেনিং', desc: 'উদ্বোধনী মুহূর্ত এবং আশ-শাফির পদযাত্রা' },
+  { src: '/slideshow/meeting1.webp', label: 'চিকিৎসক ও স্টাফ মিটিং', desc: 'সেবার মান উন্নতকরণের লক্ষ্যে আলোচনা ও পরিকল্পনা' },
+  { src: '/slideshow/meeting2.webp', label: 'টিম কো-অর্ডিনেশন', desc: 'রোগীদের সেবায় আমাদের টিমের যৌথ সমন্বয়' },
+  { src: '/slideshow/meeting3.webp', label: 'স্টাফ ও ডিরেক্টর প্যানেল', desc: 'সবার জন্য উন্নত স্বাস্থ্য সেবা নিশ্চিতকরণে বদ্ধপরিকর' },
 ];
 
 // ===== Slideshow Component =====
@@ -205,11 +205,11 @@ export function AboutSection() {
               </div>
               
               <div className="p-4 bg-muted/40 rounded-2xl border border-primary/5 hover:border-primary/10 transition-colors shadow-sm text-center">
-                <span className="block text-3xl md:text-4xl font-extrabold text-primary font-mono tracking-tight mb-1">
-                  ১০০%
+                <span className="block text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-1">
+                  ডাবল-চেকড
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-foreground/70">
-                  নির্ভুল রিপোর্ট
+                <span className="text-xs sm:text-sm font-semibold text-foreground/75">
+                  মাননিয়ন্ত্রিত ল্যাব রিপোর্ট
                 </span>
               </div>
 

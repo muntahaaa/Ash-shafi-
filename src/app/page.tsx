@@ -61,9 +61,9 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <HeroSection />
-        <AboutSection />
-        <ServicesSection />
         <BranchesSection />
+        <ServicesSection />
+        <AboutSection />
         <ContactSection />
       </main>
 

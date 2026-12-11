@@ -1,4 +1,5 @@
 import { doctors } from '@/data/doctors';
+import { clinic } from '@/data/clinic';
 import type { Doctor } from '@/types/doctor';
 
 export interface DoctorProfile extends Doctor {
@@ -7,6 +8,12 @@ export interface DoctorProfile extends Doctor {
   specialty: string;
   englishSpecialty: string;
   specialties: string[];
+  qualification: string;
+  affiliation: string;
+  visitingDays: string;
+  chamberHours: string;
+  appointmentPhone: string;
+  appointmentPhoneDisplay: string;
 }
 
 const englishNames: Record<string, string> = {
@@ -19,6 +26,7 @@ const englishNames: Record<string, string> = {
   'ডা. আল মাহমুদ এ্যাপোলো': 'Dr. Al Mahmud Apollo',
   'ডা. ফারহানা মিথিলা': 'Dr. Farhana Mithila',
   'ডা. লুসিয়াত জাহান': 'Dr. Lusiyat Jahan',
+  'ডা. মাহমুদা খাতুন': 'Dr. Mahmuda Khatun',
   'ডা. ফারহানা ফেরদৌস': 'Dr. Farhana Ferdous',
   'ডা.বাবু রাম মন্ডল': 'Dr. Babu Ram Mondal',
   'ডা. মোস্তাক আহমেদ': 'Dr. Mostak Ahmed',
@@ -34,11 +42,12 @@ const englishNames: Record<string, string> = {
   'ডা.নিবরাস ওয়াদুদ খান': 'Dr. Nibras Wadud Khan',
   'ডা. মোঃ আরিফুল ইসলাম': 'Dr. Md. Ariful Islam',
   'ডা.রাহাত তানভীর আনোয়ার': 'Dr. Rahat Tanvir Anwar',
+  'ডা. জুবায়ের খালেদ': 'Dr. Zubayer Khaled',
   'ডা. মোঃ আশরাফুল ইসলাম (সজিব)': 'Dr. Md. Ashraful Islam (Sajib)',
   'ডা. অনামিকা মারজিয়া মৌসুমী': 'Dr. Anamika Marzia Mousumi',
-  'ডা. জিনিয়া আফরিন খান': 'Dr. Zinia Afrin Khan',
   'ডা. বুসরা এনায়েত করিম': 'Dr. Busra Enayet Karim',
   'ডা. শাহানা আক্তার': 'Dr. Shahana Akter',
+  'ডা. আতিয়া সানজিদা': 'Dr. Atiya Sanjida',
   'লেফটেন্যান্ট কর্নেল ডাঃ মোঃ মুখলেছুর রহমান খান (অব.)': 'Lt. Col. Dr. Md. Mukhlesur Rahman Khan (Retd.)',
 };
 
@@ -55,6 +64,7 @@ const englishSpecialties: Record<string, string> = {
   'নবজাতক, শিশু ও কিশোর রোগ বিশেষজ্ঞ': 'Newborn, Child & Adolescent Specialist',
   'অর্থোপেডিকস, ট্রমা ও স্পাইন বিশেষজ্ঞ ও সার্জন': 'Orthopedics, Trauma & Spine Surgeon',
   'নাক কান গলা রোগ বিশেষজ্ঞ': 'ENT Specialist',
+  'মেডিসিন ও বক্ষব্যাধি বিশেষজ্ঞ': 'Medicine & Chest Disease Specialist',
   'মেডিসিন, বক্ষব্যাধি, অ্যাজমা, এলার্জি, শ্বাসকষ্ট ও যক্ষা রোগ বিশেষজ্ঞ': 'Chest Medicine, Asthma & Respiratory Specialist',
   'নিউরোমেডিসিন': 'Neuromedicine Specialist',
   'সনোলজিস্ট': 'Sonologist',
@@ -62,7 +72,59 @@ const englishSpecialties: Record<string, string> = {
 };
 
 function slugify(name: string) {
-  return name.toLowerCase().replace(/\([^)]*\)/g, '').replace(/\b(md|lt|col|retd)\b\.?/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return name
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\b(md|lt|col|retd)\b\.?/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function parseDoctorDetails(description: string) {
+  const lines = description
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const qualification = lines[0] ?? 'MBBS & Specialist Training';
+  const affiliationLines = lines
+    .slice(1)
+    .filter((line) => !/^কনসালটেন্ট\s*(প্যাথলজিস্ট)?\s*[\(,]\s*আশ্-শাফি/.test(line) && line !== 'কনসালটেন্ট, আশ্-শাফি মেডিকেল সেন্টার');
+
+  return {
+    qualification,
+    affiliation: affiliationLines.join(' · ') || 'Consultant, Ash-Shafi Medical Center',
+  };
+}
+
+export function parseDoctorSchedule(time?: string) {
+  const raw = time?.trim();
+  if (!raw) {
+    return {
+      visitingDays: 'অ্যাপয়েন্টমেন্ট অনুযায়ী (কল করে নিশ্চিত করুন)',
+      chamberHours: 'সময়সূচির জন্য সিরিয়াল নম্বরে কল করুন',
+    };
+  }
+
+  const parenMatch = raw.match(/^(.*?)\(([^)]+)\)\s*$/);
+  if (parenMatch) {
+    return {
+      chamberHours: parenMatch[1].trim(),
+      visitingDays: parenMatch[2].trim(),
+    };
+  }
+
+  if (raw.startsWith('প্রতিদিন')) {
+    return {
+      visitingDays: 'প্রতিদিন',
+      chamberHours: raw.replace(/^প্রতিদিন\s*/, '').trim() || raw,
+    };
+  }
+
+  return {
+    visitingDays: 'সাপ্তাহিক নিয়মিত চেম্বার (কল করে নিশ্চিত করুন)',
+    chamberHours: raw,
+  };
 }
 
 const profiles = new Map<string, DoctorProfile>();
@@ -76,13 +138,25 @@ Object.entries(doctors).forEach(([specialty, specialtyDoctors]) => {
     }
     const englishName = englishNames[doctor.name];
     if (!englishName) return;
+    const details = parseDoctorDetails(doctor.description);
+    const schedule = parseDoctorSchedule(doctor.time);
+
     profiles.set(doctor.name, {
       ...doctor,
       englishName,
       slug: slugify(englishName),
       specialty,
-      englishSpecialty: doctor.name === 'ডা. নাহিদ ফারহানা চৌধুরী' ? 'Family Medicine & Diabetes Specialist' : englishSpecialties[specialty] ?? 'Medical Specialist',
+      englishSpecialty:
+        doctor.name === 'ডা. নাহিদ ফারহানা চৌধুরী'
+          ? 'Family Medicine & Diabetes Specialist'
+          : englishSpecialties[specialty] ?? 'Medical Specialist',
       specialties: [specialty],
+      qualification: details.qualification,
+      affiliation: details.affiliation,
+      visitingDays: schedule.visitingDays,
+      chamberHours: schedule.chamberHours,
+      appointmentPhone: clinic.primaryPhone,
+      appointmentPhoneDisplay: clinic.primaryPhoneDisplay,
     });
   });
 });
@@ -90,3 +164,4 @@ Object.entries(doctors).forEach(([specialty, specialtyDoctors]) => {
 export const doctorProfiles = Array.from(profiles.values());
 export const getDoctorProfile = (slug: string) => doctorProfiles.find((doctor) => doctor.slug === slug);
 export const getDoctorSlug = (name: string) => profiles.get(name)?.slug;
+export const getDoctorProfileByName = (name: string) => profiles.get(name);
